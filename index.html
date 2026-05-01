@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Voices in Action</title>
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --line: #20aeea;
+      --margin: #f0182f;
+      --pink: #ffb6d9;
+      --blue: #80b9d3;
+      --ink: #111111;
+      --yellow: #f5b400;
+      --green: #85c53b;
+      --soft-yellow: #ffd86b;
+      --soft-blue: #9fd1e6;
+      --soft-pink: #ffc8e4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Comic Sans MS", "Marker Felt", "Trebuchet MS", Arial, sans-serif;
+      background:
+        linear-gradient(to right, transparent 0 86px, var(--margin) 86px 88px, transparent 88px 96px, var(--margin) 96px 98px, transparent 98px),
+        repeating-linear-gradient(to bottom, var(--paper) 0 34px, var(--line) 35px 37px);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--pink);
+      text-underline-offset: 5px;
+    }
+
+    .doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      opacity: 0.9;
+      filter: drop-shadow(2px 2px 0 rgba(255,255,255,0.55));
+    }
+
+    .doodle svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .d-star-1 { width: 100px; height: 100px; top: 90px; left: 22px; transform: rotate(-12deg); }
+    .d-flowers-1 { width: 170px; height: 95px; top: 80px; right: 28px; }
+    .d-sparkle-1 { width: 84px; height: 84px; top: 420px; right: 64px; transform: rotate(8deg); }
+    .d-swirl-1 { width: 125px; height: 125px; top: 630px; left: 8px; }
+    .d-heart-1 { width: 110px; height: 90px; bottom: 140px; right: 32px; transform: rotate(8deg); }
+    .d-flower-2 { width: 92px; height: 92px; bottom: 340px; left: 42px; }
+    .d-star-2 { width: 76px; height: 76px; bottom: 260px; right: 140px; transform: rotate(14deg); }
+    .d-squiggle-1 { width: 130px; height: 130px; bottom: 60px; left: 14px; }
+
+    .site-wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 64px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 253, 247, 0.95);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--pink);
+      border-radius: 24px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--ink);
+      border-radius: 50% 40% 55% 45%;
+      background: var(--pink);
+      display: grid;
+      place-items: center;
+      transform: rotate(-8deg);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-links a, .btn, .tiny-btn {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: white;
+      padding: 8px 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--blue);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-links a:hover, .btn:hover, .tiny-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--pink);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+      padding: 46px 0 18px;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sticker-title {
+      width: fit-content;
+      max-width: 100%;
+      transform: rotate(-5deg);
+      margin: 0;
+      padding-top: 10px;
+    }
+
+    .sticker-line {
+      display: block;
+      color: var(--blue);
+      background: var(--pink);
+      font-size: clamp(4rem, 10vw, 9.8rem);
+      font-weight: 1000;
+      line-height: 0.78;
+      letter-spacing: -0.09em;
+      padding: 0.05em 0.15em 0.12em;
+      clip-path: polygon(1% 12%, 98% 0, 96% 94%, 4% 100%);
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+      box-shadow: 0 0 0 8px rgba(255, 182, 217, 0.35);
+    }
+
+    .sticker-line:nth-child(2) {
+      transform: rotate(8deg) translate(48px, -4px);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      color: white;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+    }
+
+    .card, .opp-card, .domain-card, .step-card, .founder-card, .goal-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 8px 8px 0 rgba(128, 185, 211, 0.92);
+    }
+
+    .about-top {
+      box-shadow: 12px 12px 0 var(--pink);
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+
+    .about-top p, .about-top ul {
+      font-size: 1.12rem;
+      line-height: 1.55;
+    }
+
+    .about-top ul {
+      margin: 14px 0 0;
+      padding-left: 22px;
+    }
+
+    section {
+      padding: 48px 0 20px;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      padding: 8px 18px 14px;
+      transform: rotate(-3deg);
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      box-shadow: 0 0 0 7px rgba(255, 182, 217, 0.5);
+    }
+
+    .section-note {
+      max-width: 680px;
+      background: white;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 5px 5px 0 var(--blue);
+      line-height: 1.45;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .goal-card p:last-child,
+    .founder-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .goal-card:nth-child(2n), .founder-card:nth-child(2n), .domain-card:nth-child(2n), .step-card:nth-child(2n) {
+      box-shadow: 8px 8px 0 rgba(255, 182, 217, 0.92);
+      transform: rotate(0.4deg);
+    }
+
+    .goal-card ul {
+      margin: 14px 0 0;
+      padding-left: 22px;
+      line-height: 1.5;
+      font-size: 1.03rem;
+    }
+
+    .search-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      background: white;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 8px 8px 0 var(--pink);
+      margin-bottom: 20px;
+    }
+
+    .search-panel input, .search-panel select {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 1rem;
+      background: #fffdf7;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .opp-card:nth-child(2n), .opp-card:nth-child(5n) {
+      box-shadow: 8px 8px 0 rgba(255, 182, 217, 0.92);
+      transform: rotate(0.5deg);
+    }
+
+    .opp-card:nth-child(3n) { transform: rotate(-0.7deg); }
+
+    .tag {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .opp-card p { margin-bottom: 8px; font-size: 0.98rem; line-height: 1.4; }
+
+    .opp-card .meta {
+      display: grid;
+      gap: 7px;
+      margin: 12px 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tiny-btn {
+      font-size: 0.85rem;
+      padding: 6px 10px;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .domain-card::before {
+      content: attr(data-cluster);
+      display: inline-block;
+      margin-bottom: 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      background: var(--pink);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .domain-card p { font-size: 0.98rem; margin-bottom: 0; }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card { background: rgba(255, 253, 247, 0.95); }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 1000;
+      margin-bottom: 10px;
+    }
+
+    .founders-section {
+      margin-top: 48px;
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid var(--ink);
+      border-radius: 32px;
+      box-shadow: 12px 12px 0 var(--pink);
+      position: relative;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .founder-card {
+      background: rgba(255,255,255,0.98);
+    }
+
+    @media (max-width: 940px) {
+      .hero, .goal-grid, .founder-grid { grid-template-columns: 1fr; }
+      .opportunity-grid, .domains-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .d-flowers-1, .d-heart-1, .d-star-2 { opacity: 0.5; }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background:
+          linear-gradient(to right, transparent 0 34px, var(--margin) 34px 36px, transparent 36px 42px, var(--margin) 42px 44px, transparent 44px),
+          repeating-linear-gradient(to bottom, var(--paper) 0 32px, var(--line) 33px 35px);
+      }
+      .site-wrap { width: min(100% - 18px, 1160px); }
+      .nav { position: static; align-items: flex-start; }
+      .nav, .nav-links, .hero-buttons, .search-panel { display: grid; grid-template-columns: 1fr; }
+      .opportunity-grid, .domains-grid, .process-grid { grid-template-columns: 1fr; }
+      .about-top, .founders-section, .card { padding: 18px; }
+      .sticker-line { font-size: clamp(3.3rem, 16vw, 6rem); }
+      .sticker-line:nth-child(2) { transform: rotate(7deg) translate(26px, -4px); }
+      .doodle { opacity: 0.45; }
+      .d-star-1 { top: 116px; left: 10px; width: 66px; height: 66px; }
+      .d-flowers-1 { width: 110px; height: 70px; top: 106px; right: 8px; }
+      .d-swirl-1, .d-squiggle-1 { width: 88px; height: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doodles" aria-hidden="true">
+    <div class="doodle d-star-1">
+      <svg viewBox="0 0 100 100" fill="none"><path d="M50 10 L60 38 L90 38 L66 56 L74 86 L50 68 L26 86 L34 56 L10 38 L40 38 Z" stroke="#f5b400" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="doodle d-flowers-1">
+      <svg viewBox="0 0 190 110" fill="none">
+        <g stroke="#80b9d3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="52" cy="42" r="11"/>
+          <circle cx="39" cy="25" r="16"/><circle cx="64" cy="25" r="16"/><circle cx="30" cy="48" r="16"/><circle cx="74" cy="48" r="16"/><circle cx="52" cy="65" r="16"/>
+          <circle cx="132" cy="56" r="10"/>
+          <circle cx="118" cy="39" r="15"/><circle cx="144" cy="39" r="15"/><circle cx="109" cy="63" r="15"/><circle cx="155" cy="63" r="15"/><circle cx="132" cy="79" r="15"/>
+          <circle cx="168" cy="24" r="8"/>
+          <circle cx="159" cy="12" r="12"/><circle cx="178" cy="12" r="12"/><circle cx="151" cy="28" r="12"/><circle cx="185" cy="28" r="12"/><circle cx="168" cy="40" r="12"/>
+        </g>
+      </svg>
+    </div>
+    <div class="doodle d-sparkle-1">
+      <svg viewBox="0 0 100 100" fill="none"><path d="M50 10 L56 38 L84 44 L56 50 L50 90 L44 50 L16 44 L44 38 Z" stroke="#ffb6d9" stroke-width="5" stroke-linejoin="round"/><path d="M20 18 L26 26" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/><path d="M78 18 L72 26" stroke="#80b9d3" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="doodle d-swirl-1">
+      <svg viewBox="0 0 140 140" fill="none"><path d="M72 14 C25 14 18 68 52 73 C84 78 80 122 38 120" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/><path d="M64 34 C88 30 104 48 97 67 C90 86 63 88 56 69 C51 54 63 44 74 48" stroke="#80b9d3" stroke-width="5" stroke-linecap="round"/><path d="M112 84 C123 95 123 115 106 122" stroke="#ffb6d9" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="doodle d-heart-1">
+      <svg viewBox="0 0 120 100" fill="none"><path d="M60 86 C55 79 18 56 18 32 C18 18 29 10 41 10 C50 10 57 15 60 22 C63 15 70 10 79 10 C91 10 102 18 102 32 C102 56 65 79 60 86 Z" stroke="#ffb6d9" stroke-width="5" stroke-linejoin="round"/><path d="M40 70 C45 63 55 56 60 52" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/><path d="M72 24 C79 23 86 27 89 35" stroke="#80b9d3" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="doodle d-flower-2">
+      <svg viewBox="0 0 100 100" fill="none"><g stroke="#ffb6d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="10" stroke="#f5b400"/><circle cx="35" cy="34" r="16"/><circle cx="65" cy="34" r="16"/><circle cx="28" cy="57" r="16"/><circle cx="72" cy="57" r="16"/><circle cx="50" cy="72" r="16"/></g></svg>
+    </div>
+    <div class="doodle d-star-2">
+      <svg viewBox="0 0 100 100" fill="none"><path d="M50 8 L58 38 L90 50 L58 62 L50 92 L42 62 L10 50 L42 38 Z" stroke="#80b9d3" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="doodle d-squiggle-1">
+      <svg viewBox="0 0 140 140" fill="none"><path d="M18 102 C35 74 36 46 18 24 C45 34 67 57 73 86 C80 118 106 121 123 101" stroke="#111111" stroke-width="5" stroke-linecap="round"/><path d="M82 112 C98 106 112 108 124 120" stroke="#80b9d3" stroke-width="5" stroke-linecap="round"/><path d="M28 112 C38 100 50 95 66 93" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <div class="site-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✿</div>
+        <div>Youth Voices<br>in Action</div>
+      </div>
+      <div class="nav-links">
+        <a href="#about-top">About</a>
+        <a href="#project-goal">Project Goal</a>
+        <a href="#opportunities">Volunteer List</a>
+        <a href="#domains">8 Domains</a>
+        <a href="#process">How We Built It</a>
+        <a href="#founders">Founders</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="title-wrap">
+          <div class="sticker-title" aria-label="Youth Voices in Action">
+            <span class="sticker-line">Youth Voices</span>
+            <span class="sticker-line">In Action</span>
+          </div>
+          <div class="hero-buttons">
+            <a class="btn primary" href="#opportunities">Volunteer opportunities</a>
+            <a class="btn" href="#domains">8 Domains connection</a>
+          </div>
+        </div>
+
+        <div class="about-top card" id="about-top">
+          <span class="eyebrow">About Youth Voices in Action</span>
+          <h2>Student-led service group</h2>
+          <p>Youth Voices in Action is a student-led service group focused on turning student ideas into real community action.</p>
+          <ul>
+            <li>Connect students with volunteer opportunities.</li>
+            <li>Support local causes in Dallas and nearby cities.</li>
+            <li>Use posters, events, and digital tools to spread the word.</li>
+            <li>Make service feel easier to start and easier to share.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="project-goal">
+        <div class="section-head">
+          <h2 class="section-title">Project Goal</h2>
+          <p class="section-note">This is not just a project. Youth Voices in Action is something we created to build a real student-led space for service, leadership, and community impact that can keep growing over time.</p>
+        </div>
+        <div class="goal-grid">
+          <article class="goal-card card">
+            <h3>What this group is really about</h3>
+            <p>Youth Voices in Action was created to be more than one assignment, poster, or event. It is meant to be a lasting group that helps students step into leadership, learn how to serve with purpose, and turn ideas into action that helps real people.</p>
+            <p>The goal is to give students a stronger connection to their community while also showing that service can be organized, creative, and meaningful. Instead of leaving students with only a general idea of volunteering, this group gives them a place to start, a direction to follow, and a reason to keep going.</p>
+            <ul>
+              <li>Create a real connection between students and community needs.</li>
+              <li>Make volunteering easier to access and easier to understand.</li>
+              <li>Build a group that reflects student leadership, initiative, and service.</li>
+              <li>Grow this into something people can keep using, updating, and sharing.</li>
+            </ul>
+          </article>
+          <article class="goal-card card">
+            <h3>Why it matters</h3>
+            <p>This group matters because many students want to help but do not always know where to begin or what organizations are out there. Youth Voices in Action closes that gap by making service opportunities more visible and easier to reach.</p>
+            <p>It also represents the kind of community we want to build: one where students do not stay on the sidelines, but instead use their ideas, voices, and effort to support the people and places around them.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="opportunities">
+        <div class="section-head">
+          <h2 class="section-title">Volunteer List</h2>
+          <p class="section-note">Use this as a starting list. Call first because shifts, age limits, and group rules can change.</p>
+        </div>
+
+        <div class="search-panel" aria-label="Search and filter volunteer opportunities">
+          <input id="searchInput" type="search" placeholder="Search by name, cause, city, or keyword..." aria-label="Search volunteer opportunities" />
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All causes</option>
+            <option value="Food">Food</option>
+            <option value="Animals">Animals</option>
+            <option value="Parks">Parks</option>
+            <option value="Housing">Housing</option>
+            <option value="Homelessness">Homelessness</option>
+            <option value="Youth">Youth / Families</option>
+            <option value="Community">Community</option>
+          </select>
+        </div>
+
+        <div class="opportunity-grid" id="opportunityGrid"></div>
+      </section>
+
+      <section id="domains">
+        <div class="section-head">
+          <h2 class="section-title">8 Domains</h2>
+          <p class="section-note">This project connects to Lead, Belong, and Design by turning research, creativity, and service into a real community resource.</p>
+        </div>
+
+        <div class="domains-grid">
+          <article class="domain-card card" data-cluster="LEAD">
+            <h3>Initiative</h3>
+            <p>We did not wait for someone to hand us a service list. We built one, organized it, and made it easier for students to get involved.</p>
+          </article>
+          <article class="domain-card card" data-cluster="LEAD">
+            <h3>Solution Focused</h3>
+            <p>The problem was simple: people want to help, but they do not always know where to start. The website gives them a starting point with phone numbers and addresses.</p>
+          </article>
+          <article class="domain-card card" data-cluster="DESIGN">
+            <h3>Inquisitive</h3>
+            <p>We researched volunteer sites, causes, contact details, and what each place does for the Dallas community.</p>
+          </article>
+          <article class="domain-card card" data-cluster="DESIGN">
+            <h3>Creative</h3>
+            <p>The visuals match our Canva posters: notebook paper, bright colors, and bubble-style headings that keep the project consistent.</p>
+          </article>
+          <article class="domain-card card" data-cluster="DESIGN">
+            <h3>Communication</h3>
+            <p>The site communicates the project clearly by giving people names, causes, addresses, and phone numbers in one place.</p>
+          </article>
+          <article class="domain-card card" data-cluster="BELONG">
+            <h3>Compassion</h3>
+            <p>The project turns empathy into action by connecting volunteers to food access, housing support, animal care, parks, and family services.</p>
+          </article>
+          <article class="domain-card card" data-cluster="BELONG">
+            <h3>Confidence</h3>
+            <p>Creating a public resource helped us practice leadership, decision-making, and presenting our work to people outside our group.</p>
+          </article>
+          <article class="domain-card card" data-cluster="BELONG">
+            <h3>Collaboration</h3>
+            <p>Youth Voices in Action depends on students, school support, volunteers, and community partners working together.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="section-head">
+          <h2 class="section-title">How We Built It</h2>
+          <p class="section-note">This section explains the work behind the site.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="step-card card">
+            <div class="step-number">1</div>
+            <h3>Research</h3>
+            <p>We collected volunteer options across Dallas and checked the contact information students need before signing up.</p>
+          </article>
+          <article class="step-card card">
+            <div class="step-number">2</div>
+            <h3>Organize</h3>
+            <p>We sorted opportunities by cause so people can choose what matters to them: food, animals, parks, housing, families, or community work.</p>
+          </article>
+          <article class="step-card card">
+            <div class="step-number">3</div>
+            <h3>Design</h3>
+            <p>We used the same visual language from the posters so the project feels connected from print to website.</p>
+          </article>
+          <article class="step-card card">
+            <div class="step-number">4</div>
+            <h3>Share</h3>
+            <p>The website gives the posters more purpose by turning the project into a resource people can use.</p>
+          </article>
+          <article class="step-card card">
+            <div class="step-number">5</div>
+            <h3>Act</h3>
+            <p>The goal is to get students to volunteer, track hours, and help local organizations.</p>
+          </article>
+          <article class="step-card card">
+            <div class="step-number">6</div>
+            <h3>Improve</h3>
+            <p>We can keep adding new places, removing outdated contacts, and updating the list as new service opportunities come up.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="founders-section" id="founders">
+        <span class="eyebrow">Notes from Our Founders</span>
+        <h2>Built by students who care about service.</h2>
+        <div class="founder-grid">
+          <article class="founder-card card">
+            <h3>Dominick Thomas</h3>
+            <p>I see Youth Voices in Action as something that represents what students can do when they care enough to build something of their own. To me, this group is about using our voice for something bigger than ourselves and proving that students can lead projects that have real impact in the community.</p>
+            <p>I am proud of this group because it reflects service, leadership, and initiative in a real way. It started as an idea, but now it feels like something that can keep growing and keep helping people.</p>
+          </article>
+          <article class="founder-card card">
+            <h3>Mykah Black</h3>
+            <p>I view Youth Voices in Action as a group with purpose. It is not only about listing volunteer places, but about creating a space where students feel encouraged to step up, get involved, and understand that their effort matters.</p>
+            <p>I am proud of what we created because it gives people a real starting point and turns service into something more connected and meaningful. It shows what can happen when students work together and create something that serves others.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const opportunities = [
+      { name: "North Texas Food Bank", category: "Food", address: "3677 Mapleshade Lane, Plano, TX 75075", phone: "214-330-1396", website: "https://ntfb.org/volunteer/", summary: "Help sort, pack, and distribute food for North Texas families. Good for group service and food-insecurity projects.", keywords: "food pantry hunger packing sorting Plano Dallas" },
+      { name: "Crossroads Community Services", category: "Food", address: "4500 South Cockrell Hill Road, Dallas, TX 75236", phone: "214-560-2511", website: "https://ccsdallas.org/volunteer-opportunities", summary: "Support pantry and community market work. Youth and group volunteer options are available through their volunteer process.", keywords: "food equity pantry community market youth volunteers" },
+      { name: "Dallas Animal Services", category: "Animals", address: "1818 N. Westmoreland Road, Dallas, TX 75212", phone: "214-670-6800", website: "https://bedallas90.org/volunteer/", summary: "Help with animals, shelter support, adoption support, and pet-care needs. Check the volunteer application before going.", keywords: "animal shelter dogs cats adoption pets" },
+      { name: "Dallas Parks Volunteer Services", category: "Parks", address: "1500 Marilla Street, 6FN, Dallas, TX 75201", phone: "214-670-8538", website: "https://www.dallasparks.org/164/1963/Volunteers", summary: "Join park cleanups, recreation support, beautification, coaching, and community events across Dallas parks.", keywords: "parks cleanup trees recreation community green space" },
+      { name: "Dallas County Parks & Open Space", category: "Parks", address: "500 Elm Street, Suite 6100, Dallas, TX 75202", phone: "214-653-6653", website: "https://www.dallascounty.org/departments/plandev/openspaces/volunteer-program.php", summary: "Volunteer on preserve projects like habitat restoration, invasive species removal, trail work, and outdoor stewardship.", keywords: "parks preserve environment trails habitat restoration" },
+      { name: "Dallas Area Habitat for Humanity", category: "Housing", address: "2800 N. Hampton Road, Dallas, TX 75212", phone: "214-678-2300", website: "https://dallasareahabitat.org/volunteer/", summary: "Support affordable housing through builds, repairs, ReStore help, office tasks, and group volunteer projects.", keywords: "housing homes build repair restore affordable" },
+      { name: "Habitat ReStore Lake Highlands", category: "Housing", address: "6500 Skillman Street, Dallas, TX 75231", phone: "214-678-2322", website: "https://dallasareahabitat.org/restore-volunteer/", summary: "Help sort donations, organize merchandise, and support the ReStore that funds Habitat housing work.", keywords: "restore donations thrift furniture housing" },
+      { name: "VNA Meals on Wheels", category: "Food", address: "1440 W. Mockingbird Lane, Dallas, TX 75247", phone: "214-689-2639", website: "https://www.vnatexas.org/our-services/meals-on-wheels/", summary: "Deliver meals and support services for homebound seniors in Dallas County. Volunteer options include meal delivery and pet-care support.", keywords: "seniors meals delivery food elderly" },
+      { name: "Bonton Farms", category: "Community", address: "6911 Bexar Street, Dallas, TX 75215", phone: "972-982-2245", website: "https://www.bontonfarms.org/volunteer-1", summary: "Serve through farm work, community support, and food-access projects connected to South Dallas growth.", keywords: "farm food access community garden South Dallas" },
+      { name: "The Stewpot", category: "Homelessness", address: "1610 S. Malcolm X Boulevard, Dallas, TX 75226", phone: "214-746-2785", website: "https://www.thestewpot.org/volunteer", summary: "Support food pantry work, art studio help, meal service, and programs for neighbors experiencing poverty and homelessness.", keywords: "homeless poverty food pantry art studio meals" },
+      { name: "OurCalling", category: "Homelessness", address: "1702 S. Cesar Chavez Boulevard, Dallas, TX 75215", phone: "214-444-8796", website: "https://www.ourcalling.org/volunteer/", summary: "Volunteer through meal service, guest engagement, outreach support, and services for unsheltered neighbors.", keywords: "homeless outreach meals unsheltered service" },
+      { name: "Austin Street Center", category: "Homelessness", address: "1717 Jeffries Street, Dallas, TX 75226", phone: "214-428-4242", website: "https://austinstreet.org/volunteer/", summary: "Support shelter services, donation drives, meal support, and volunteer projects for people working toward permanent housing.", keywords: "shelter homelessness housing meals donations" },
+      { name: "Hope Supply Co.", category: "Youth", address: "10480 Shady Trail, Suite 104, Dallas, TX 75220", phone: "214-630-5765", website: "https://hopesupplyco.org/volunteer/", summary: "Help sort and pack essentials for homeless and at-risk children. Warehouse volunteer shifts are available for individuals and groups.", keywords: "children families diapers hygiene warehouse sorting" },
+      { name: "Ronald McDonald House of Dallas", category: "Youth", address: "4707 Bengal Street, Dallas, TX 75235", phone: "214-631-7354", website: "https://rmhdallas.org/volunteer/", summary: "Support families with children receiving medical care through house, kitchen, family-room, and hospitality volunteer roles.", keywords: "families children medical hospital kitchen hospitality" }
+    ];
+
+    const grid = document.getElementById("opportunityGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/\"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+    }
+
+    function makeCard(item) {
+      const safeText = `${item.name}\n${item.category}\n${item.address}\n${item.phone}\n${item.website}`;
+      return `
+        <article class="opp-card card" data-category="${escapeHtml(item.category)}">
+          <span class="tag">${escapeHtml(item.category)}</span>
+          <h3>${escapeHtml(item.name)}</h3>
+          <p>${escapeHtml(item.summary)}</p>
+          <div class="meta">
+            <div><strong>Address:</strong> ${escapeHtml(item.address)}</div>
+            <div><strong>Phone:</strong> <a href="tel:${item.phone.replace(/[^0-9]/g, '')}">${escapeHtml(item.phone)}</a></div>
+            <div><strong>Website:</strong> <a href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Volunteer page</a></div>
+          </div>
+          <div class="copy-row">
+            <button class="tiny-btn copy-btn" type="button" data-copy="${escapeHtml(safeText)}">Copy info</button>
+            <button class="tiny-btn map-btn" type="button" data-address="${escapeHtml(item.address)}">Open map</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const term = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const filtered = opportunities.filter((item) => {
+        const combined = `${item.name} ${item.category} ${item.address} ${item.phone} ${item.summary} ${item.keywords}`.toLowerCase();
+        const matchesTerm = !term || combined.includes(term);
+        const matchesCategory = category === "all" || item.category === category;
+        return matchesTerm && matchesCategory;
+      });
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(makeCard).join("")
+        : `<div class="opp-card card"><h3>No match yet</h3><p>Try another keyword or choose “All causes.”</p></div>`;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (e) {
+        success = false;
+      }
+      document.body.removeChild(textArea);
+      return success;
+    }
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+
+    document.addEventListener("click", async (event) => {
+      const copyButton = event.target.closest(".copy-btn");
+      if (copyButton) {
+        const text = copyButton.getAttribute("data-copy") || "";
+        const original = copyButton.textContent;
+        const ok = await copyText(text.replace(/&#039;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+        copyButton.textContent = ok ? "Copied" : "Press Ctrl/Cmd + C";
+        setTimeout(() => { copyButton.textContent = original; }, 1400);
+        return;
+      }
+
+      const mapButton = event.target.closest(".map-btn");
+      if (mapButton) {
+        const address = mapButton.getAttribute("data-address") || "";
+        const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(address)}`;
+        window.open(mapUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
